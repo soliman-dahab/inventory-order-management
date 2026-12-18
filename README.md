@@ -1,2 +1,23 @@
-# inventory-order-management
-An inventory and order analytics portfolio project for an online retailer. The demo uses fictional products, orders, and stock records to illustrate a SQL data model and inventory KPI calculations.
+# Retail inventory and store transfers
+
+**Can stores cover more sales with stock they already have?** This independent case study uses 410,506 sales and stock records from 40 stores, 2,326 products and 30 suppliers. Python models transfers and PostgreSQL independently reconstructs the final stock snapshot.
+
+[Database diagram](retail/docs/model.md) · [Reproduce the analysis](retail/README.md) · [SQL checks](retail/postgres/checks.sql) · [Source data](https://doi.org/10.17632/27x8mjm8k4.1)
+
+## What a buyer could do
+
+Review 317 proposed one-unit moves across 158 products. Start with routes where items could travel together. For example, STR-1094 could send four products to STR-1080. Confirm shelf counts, incoming orders and freight costs before any move.
+
+| Units retained per sending store and product | Simulated moves | Units gained | Units displaced | Net coverage gain | Net per 100 moves |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 4,259 | 308 | 254 | 54 | 1.27 |
+| 2 | 2,623 | 237 | 77 | 160 | 6.10 |
+| 3 | 1,455 | 145 | 27 | 118 | 8.11 |
+
+Across eight independent inventory resets with 28-day replay windows, keeping two units covered the most additional recorded sales. Keeping three required 1,168 fewer moves for 42 fewer units covered. Actual demand during stockouts and transfer costs are unknown. These figures are simulations.
+
+## Explore
+
+From the retail directory, follow the setup guide to generate a searchable offline report and four CSV exports for BI. The earlier fictional SQLite demo remains separate in the original project folders. Its order-to-ship query requires timestamps unavailable in the retail dataset.
+
+Data credit — Jimmy Smith (2026), *Retail Transactions and Stocks Data*, Mendeley Data V1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The analysis transforms and aggregates the original data and adds simulated transfers.
