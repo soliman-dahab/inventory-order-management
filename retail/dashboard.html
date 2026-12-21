@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory review · Soliman Dahab</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5ef;color:#18373a;font:15px/1.5 system-ui;margin:auto;padding:30px 4%;max-width:1220px}header,nav,section,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1px;color:#14695b}
+h1{font:normal clamp(31px,5vw,51px)/1.1 Georgia;margin:22px 0}nav{border-bottom:1px solid #ccd7ce;gap:4px}button,select,input{font:inherit;color:inherit;border:1px solid #b9c7bf;padding:8px 12px;background:white;border-radius:5px;max-width:100%}button{cursor:pointer}nav button{background:none;border:0;border-radius:0;border-bottom:3px solid transparent}nav button[aria-pressed=true]{color:#07604f;border-color:#087c65;font-weight:700}button:hover{background:#e2ece6}section{align-items:stretch;margin:20px 0}article{flex:1 1 160px;padding:14px 18px;background:white;border:1px solid #dae1d9;border-radius:9px}article:first-child{background:#123c40;color:white}b{font-size:29px;display:block;letter-spacing:-1px}aside{padding:14px 18px;background:#dcece3;border-left:4px solid #147562;margin:16px 0}h2{font-size:20px;margin:18px 0 4px}#plot{margin:12px 0 20px}.bar{display:grid;grid-template-columns:minmax(95px,16%) 1fr 80px;gap:12px;align-items:center;margin:5px 0;font-size:14px}.bar i{background:#217669;display:block;height:13px;border-radius:2px}.bar:first-child i{background:#c57343}.bar span{text-align:right}main{overflow:auto;max-height:415px;margin:10px 0;background:white}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:9px 12px;text-align:left;border-bottom:1px solid #dce2dd;font-size:14px}th{position:sticky;top:0;background:#183d40;color:white}tr:hover{background:#e2efe7}footer,small{color:#49615e;font-size:13px}a{color:#18695f}footer{margin:24px 0}#count{margin-left:auto}input{width:300px}
+@media(max-width:600px){body{padding:18px 3%}nav button{padding:6px;font-size:14px}article{flex-basis:40%;padding:10px;font-size:13px}.bar{grid-template-columns:100px 1fr 57px}b{font-size:24px}}
+</style>
+<header><span>SOLIMAN DAHAB &nbsp; / &nbsp; RETAIL OPERATIONS</span><span>01 JUN 2025 – 24 APR 2026</span></header>
+<h1>Where could existing stock go further?</h1>
+<nav></nav><section></section><aside></aside><h2></h2><div id="plot"></div>
+<div class="tools"><input type="search" aria-label="Search table" placeholder="Search the table"><select aria-label="Filter table"></select><span id="count" aria-live="polite"></span></div>
+<main><table><thead></thead><tbody></tbody></table></main><small></small>
+<footer>Independent case study · Jimmy Smith (2026), <a href="https://doi.org/10.17632/27x8mjm8k4.1">Retail Transactions and Stocks Data V1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source records aggregated and modeled. Transfer outcomes are simulated.</footer>
+<script>
+const data=DATA_HERE;
+const pages=[
+['Transfers',['317|Proposed moves','158|Products','39|Multi-item routes','87|Moves on those routes'],'Start with the 39 routes that could combine items. Check shelf counts, incoming stock and freight before approval. Search STR-1094 to inspect the four products proposed for STR-1080.','Proposed moves by sales class',[['A',285],['B',26],['C',6]],'abc','source destination product_no abc recent opening_stock retained route_units supplier','From|To|Product|Class|Recent sales|Opening|Kept|Route units|Supplier','One unit per row. Recent sales are gross units at the receiving store over 28 days. Kept is the sender’s balance after all proposed moves.'],
+['Stores',['40|Stores','2,784|Zero balances','714|Zero with sales','321|Negative balances'],'Review negative balances separately. A recorded zero with recent sales flags a possible shortage. Missing intervals are unknown.','Stores with the most zero balances after recent sales',data[1].slice(0,5).map(x=>[x.store,x.needs_review]),null,'store records zero_stock needs_review negative','Store|Balances|Zero stock|Zero with sales|Negative','Snapshot as of April 24, 2026. Only store-product pairs covered by a stock record are counted.'],
+['ABC & outlook',['2,326|Products','929|Class A products','80.02%|Class A sales share','9,305|Projected gross units'],'Review class A first. The 28-day projection uses the median of three prior four-week totals per product. High forecast error limits its usefulness for replenishment.','Share of positive net sales by class',[['A',80.02],['B',14.98],['C',5]],'abc','product_no product_division supplier abc net_sales prior_28 forecast','Product|Division|Supplier|Class|Net sales|Recent units|Projected units','Projection window runs April 25 through May 22, 2026. Currency is unspecified. Class boundaries use cumulative net sales before adding each item.'],
+['Forecast test',['4|Methods','8|Replay windows','74.33%|Median model WAPE','−3,243|Test bias in units'],'The median model had the lowest product-level error but underpredicted overall sales. The 56-day average came closer on total volume. Use the projections for review only.','Weighted absolute percentage error · final two windows · lower is better',data[3].filter(x=>x.phase==='Test').map(x=>[x.method,x.wape*100]),'phase','phase method actual predicted absolute_error bias_units wape','Phase|Method|Actual|Projected|Absolute error|Bias|WAPE','Six earlier windows for selection and two later windows for comparison. WAPE divides summed absolute SKU errors by total gross units.'],
+['Policy test',['8|Replay windows','2,623|Moves at reserve 2','160|Net units gained','6.10|Net per 100 moves'],'Keeping two units covered the most recorded sales. Keeping three saved 1,168 moves while covering 42 fewer units. Compare route costs before picking a policy.','Net additional units covered in simulation',data[4].map(x=>['Keep '+x.reserve,x.net_units]),null,'reserve moved gained displaced net_units net_per_100','Kept|Moves|Gained|Displaced|Net gain|Per 100 moves','Each replay freezes opening stock for 28 days. Receipts, shipping delays, transfer costs and lost demand are excluded.']
+];
+const el=s=>document.querySelector(s),q=el('input'),sel=el('select'),fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+let idx=0;
+function show(i){
+ idx=i;let [label,cards,note,title,bars,key,cols,headers,foot]=pages[i];
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ el('section').innerHTML=cards.map(c=>{let [v,l]=c.split('|');return '<article><b>'+v+'</b>'+l+'</article>'}).join('');
+ el('aside').textContent=note; el('h2').textContent=title;
+ let max=[2,3].includes(i)?100:Math.max(...bars.map(b=>b[1]));
+ el('#plot').innerHTML=bars.map(([l,v])=>'<div class="bar">'+l+'<i style="width:'+100*v/max+'%"></i><span>'+fmt(v)+(max===100?'%':'')+'</span></div>').join('');
+ q.value='';sel.hidden=!key;sel.replaceChildren(new Option('All rows',''));
+ if(key)for(let value of new Set(data[i].map(x=>x[key])))sel.add(new Option(value,value));
+ el('thead').innerHTML='<tr>'+headers.split('|').map(h=>'<th>'+h+'</th>').join('')+'</tr>';
+ el('small').textContent=foot;filter();
+}
+function filter(){
+ let cols=pages[idx][6].split(' '),key=pages[idx][5];
+ let rows=data[idx].filter(r=>(!sel.value||r[key]===sel.value)&&cols.some(c=>String(r[c]).toLowerCase().includes(q.value.trim().toLowerCase())));
+ el('#count').textContent=fmt(rows.length)+' rows';el('main').scrollTop=0;
+ let frag=document.createDocumentFragment();
+ for(let r of rows){let tr=document.createElement('tr');for(let c of cols){let v=r[c];tr.insertCell().textContent=c==='wape'?fmt(v*100)+'%':typeof v==='number'?fmt(v):v}frag.append(tr)}
+ el('tbody').replaceChildren(frag)
+}
+pages.forEach((p,i)=>{let b=document.createElement('button');b.textContent=p[0];b.onclick=()=>show(i);el('nav').append(b)});
+q.oninput=filter;sel.onchange=filter;show(0)
+</script></html>

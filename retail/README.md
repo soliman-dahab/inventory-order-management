@@ -13,7 +13,10 @@ From the repository root in a macOS or Linux shell with PostgreSQL running and a
     python fetch.py
     python analyze.py
     python load.py
+    python planning.py
+    python powerbi.py
     python report.py
+    python package_review.py
 
 For an existing empty database, skip createdb and set DATABASE_URL to its connection URI. Keep credentials outside Git. If the publisher blocks automatic downloads, use [Download All](https://data.mendeley.com/datasets/27x8mjm8k4/1) and save the original archive as raw/v1.zip before rerunning fetch.py. The script checks both CSV hashes. Subsequent runs reuse the archive. Open Retail_Review.html locally.
 
